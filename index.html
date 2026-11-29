@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengumuman Kelulusan</title>
+  <style>
+    :root {
+      --primary: #2563eb; --primary-dark: #1e40af; --bg: #f3f6fb;
+      --card: #ffffff; --text: #14213d; --muted: #64748b;
+      --border: #e2e8f0; --green: #059669;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(ellipse at 12% 8%, #dbeafe 0, transparent 36%),
+                  radial-gradient(ellipse at 92% 88%, #ccfbf1 0, transparent 35%), #f4f7fb;
+      color: var(--text); margin:0; min-height:100vh; padding:30px 5vw;
+    }
+    .page-shell { max-width:1180px; margin:0 auto; min-height:calc(100vh - 60px); display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(28px,5vw,72px); align-items:center; }
+    .hero { padding:10px 0; }
+    .top-brand { display:flex; align-items:center; gap:12px; margin-bottom:clamp(35px,7vh,70px); }
+    .top-brand .brand-mark { margin:0; width:48px; height:48px; border-radius:15px; }
+    .brand-copy { display:flex; flex-direction:column; gap:3px; }
+    .brand-copy strong { font-size:1rem; letter-spacing:-.02em; }
+    .brand-copy small { color:#64748b; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; }
+    .hero-tag { display:inline-flex; align-items:center; gap:8px; border:1px solid #bfdbfe; color:#1d4ed8; background:rgba(255,255,255,.65); padding:8px 12px; border-radius:999px; font-size:.78rem; font-weight:750; letter-spacing:.04em; margin-bottom:20px; }
+    .hero h2 { font-size:clamp(2.25rem,5.3vw,4.2rem); line-height:1.05; letter-spacing:-.055em; margin:0 0 18px; max-width:650px; }
+    .hero h2 span { background:linear-gradient(100deg,#2563eb,#0f766e); color:transparent; background-clip:text; -webkit-background-clip:text; }
+    .hero-description { color:#64748b; font-size:1.05rem; line-height:1.8; max-width:520px; margin:0 0 28px; }
+    .hero-points { display:flex; flex-wrap:wrap; gap:10px; }
+    .hero-points span { display:flex; align-items:center; gap:7px; border:1px solid #e2e8f0; background:rgba(255,255,255,.72); border-radius:12px; padding:10px 13px; color:#475569; font-size:.83rem; font-weight:650; }
+    .hero-points svg { width:16px; height:16px; color:#0f766e; }
+    .card {
+      background:rgba(255,255,255,.94); width:100%; max-width:510px; justify-self:end; padding:34px 32px 28px;
+      border:1px solid rgba(255,255,255,.85); border-radius:26px;
+      box-shadow:0 28px 80px rgba(30,64,175,.12), 0 5px 22px rgba(15,23,42,.05);
+      backdrop-filter:blur(14px); position:relative; overflow:hidden;
+    }
+    .card::before { content:""; position:absolute; inset:0 0 auto; height:5px; background:linear-gradient(90deg,#2563eb,#14b8a6); }
+    .card-header { text-align:center; margin-bottom:25px; }
+    .card-header h1 { font-size:1.55rem; letter-spacing:-.035em; margin:0 0 8px; text-align:center; font-weight:800; }
+    .card-header p.sub { color:var(--muted); font-size:.9rem; text-align:center; margin:0; line-height:1.6; }
+    .brand-mark { width: 58px; height: 58px; margin: 0 auto 17px; display:grid; place-items:center;
+      color:#fff; border-radius:18px; background:linear-gradient(145deg,#2563eb,#0f766e); box-shadow:0 10px 24px rgba(37,99,235,.22); }
+    .brand-mark svg { width:29px; height:29px; }
+    .countdown-box { text-align:center; padding:20px 16px; background:linear-gradient(145deg,#eff6ff,#f0fdfa); border:1px solid #dbeafe; border-radius:17px; }
+    .countdown-box > strong { color:#1d4ed8 !important; font-size:.94rem !important; letter-spacing:.01em; }
+    .countdown-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin:16px 0; }
+    .time-unit { background:linear-gradient(155deg,#1e40af,#1e3a8a); color:#fff; padding:13px 4px 11px; border-radius:12px; box-shadow:0 5px 12px rgba(30,64,175,.13); }
+    .time-unit span { display:block; font-size:clamp(1.25rem,5vw,1.65rem); font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums; }
+    .time-unit small { font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; opacity:.82; margin-top:5px; display:block; }
+    .pesan-tutup { font-size:.87rem; color:#475569; margin:0; line-height:1.55; }
+    form { margin-top:4px; }
+    label { display:block; font-size:.84rem; font-weight:700; color:#334155; margin:0 0 8px; }
+    input { width:100%; padding:14px 15px; border:1px solid #d7e0ec; background:#f8fafc; border-radius:12px; margin-bottom:18px; font-size:1rem; color:var(--text); transition:border .2s, box-shadow .2s, background .2s; }
+    input:focus { outline:none; border-color:#60a5fa; background:#fff; box-shadow:0 0 0 4px rgba(59,130,246,.12); }
+    button { width:100%; background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; border:0; padding:15px 18px; border-radius:12px; font-size:.97rem; font-weight:750; cursor:pointer; box-shadow:0 9px 20px rgba(37,99,235,.2); transition:transform .15s, box-shadow .2s, opacity .2s; }
+    button:hover { transform:translateY(-1px); box-shadow:0 12px 24px rgba(37,99,235,.26); }
+    button:active { transform:translateY(0); } button:disabled { opacity:.65; cursor:wait; }
+    .result { margin-top:22px; padding:19px; border-radius:15px; display:none; animation:fadeUp .3s ease; }
+    .lulus { background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; }
+    .tidak-lulus { background:#fff1f2; border:1px solid #fecdd3; color:#9f1239; }
+    .error { background:#fffbeb; border:1px solid #fcd34d; color:#92400e; text-align:center; font-size:.92rem; }
+    .btn-download { display:block; text-align:center; background:linear-gradient(135deg,#059669,#047857); color:#fff; text-decoration:none; padding:13px 15px; border-radius:11px; font-weight:750; margin-top:16px; box-shadow:0 6px 15px rgba(5,150,105,.16); }
+    .btn-download:hover { background:#047857; }
+    table { width:100%; font-size:.94rem; border-collapse:collapse; }
+    td { padding:8px 2px; vertical-align:top; }
+    tr + tr td { border-top:1px solid rgba(16,185,129,.13); }
+    td:first-child { color:#475569; width:34%; }
+    .hidden { display:none; }
+    .footnote { text-align:center; color:#94a3b8; font-size:.75rem; margin:22px 0 0; line-height:1.5; }
+    @keyframes fadeUp { from {opacity:0; transform:translateY(8px)} to {opacity:1; transform:translateY(0)} }
+    @media (max-width:850px) { .page-shell {grid-template-columns:1fr; max-width:600px; gap:26px; padding:10px 0 25px;} .hero {text-align:center;} .top-brand {justify-content:center; margin-bottom:30px;} .hero h2,.hero-description {margin-left:auto;margin-right:auto;} .hero-points {justify-content:center;} .card {justify-self:center;} }
+    @media (max-width:480px) { body {padding:14px;} .page-shell {gap:20px;} .hero h2 {font-size:2.25rem;} .hero-description {font-size:.95rem;} .card {padding:29px 21px 23px; border-radius:20px;} .countdown-grid {gap:6px;} .time-unit {padding:12px 2px 10px; border-radius:10px;} .top-brand {margin-bottom:24px;} }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after {animation:none!important;transition:none!important;} }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero" aria-label="Informasi kelulusan">
+      <div class="top-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="m9 8 2 2 4-4"/></svg>
+        </div>
+        <div class="brand-copy"><strong>Portal Pendidikan</strong><small>Informasi resmi sekolah</small></div>
+      </div>
+      <div class="hero-tag"><span>✦</span> MOMEN YANG DINANTIKAN</div>
+      <h2>Langkah baru.<br><span>Masa depan cerah.</span></h2>
+      <p class="hero-description">Sambut hasil perjalanan belajar dengan penuh semangat. Portal ini menyediakan informasi pengumuman kelulusan secara mudah, aman, dan resmi.</p>
+      <div class="hero-points">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg>Data terverifikasi</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Akses sesuai jadwal</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>Dokumen digital</span>
+      </div>
+    </section>
+    <section class="card" aria-label="Cek pengumuman kelulusan">
+      <div class="card-header">
+        <h1>Pengumuman Kelulusan</h1>
+        <p class="sub" id="headerSub">Memuat informasi sekolah...</p>
+      </div>
+      <div id="countdownPanel" class="countdown-box hidden">
+        <strong style="color:#1e40af; font-size:0.95rem;">Pengumuman Dibuka Dalam:</strong>
+        <div class="countdown-grid">
+          <div class="time-unit"><span id="cdHari">00</span><small>Hari</small></div>
+          <div class="time-unit"><span id="cdJam">00</span><small>Jam</small></div>
+          <div class="time-unit"><span id="cdMenit">00</span><small>Menit</small></div>
+          <div class="time-unit"><span id="cdDetik">00</span><small>Detik</small></div>
+        </div>
+        <p class="pesan-tutup" id="pesanTutupText"></p>
+      </div>
+      <form id="cekForm" class="hidden">
+        <label for="nisn">NISN</label>
+        <input type="text" id="nisn" placeholder="Masukkan 10 digit NISN" required autocomplete="off">
+        <label for="tgl">Tanggal Lahir</label>
+        <input type="date" id="tgl" required>
+        <button type="submit" id="btnSubmit">Cek Hasil Kelulusan</button>
+      </form>
+      <div id="hasilBox" class="result"></div>
+      <p class="footnote">Portal informasi kelulusan siswa<br>Pastikan data yang dimasukkan sesuai dengan dokumen resmi.</p>
+    </section>
+  </main>
+  <script>
+    let appData = null;
+    let serverTimeOffset = 0;
+
+    function sha256Bytes(bytes) {
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const maxWord = Math.pow(2, 32);
+      const result = [];
+      const words = [];
+      const bitLength = bytes.length * 8;
+      const hash = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      const k = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+      ];
+      const padded = Array.from(bytes);
+      padded.push(0x80);
+      while ((padded.length % 64) !== 56) padded.push(0);
+      for (let i = 0; i < padded.length; i++) words[i >> 2] |= padded[i] << ((3 - (i % 4)) * 8);
+      words[words.length] = (bitLength / maxWord) | 0;
+      words[words.length] = bitLength;
+
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7]
+            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & hash[5]) ^ ((~e) & hash[6]))
+            + k[i]
+            + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16]
+              + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7]
+              + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash.unshift((temp1 + temp2) | 0);
+          hash.pop();
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) result.push((hash[i] >> (j * 8)) & 255);
+      }
+      return new Uint8Array(result);
+    }
+
+    function sha256Hex(str) {
+      const bytes = sha256Bytes(new TextEncoder().encode(str));
+      return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function base64ToBuf(b64) {
+      return Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    }
+
+    function deriveKeyHex(password, salt) {
+      let key = sha256Hex(`${salt}:${password}`);
+      for (let i = 0; i < 500; i++) key = sha256Hex(`${key}:${salt}`);
+      return key;
+    }
+
+    function decryptRecord(password, entry) {
+      const keyHex = deriveKeyHex(password, entry.salt);
+      const expectedMac = sha256Hex(`${keyHex}:${entry.iv}:${entry.cipher}`);
+      if (expectedMac !== entry.mac) throw new Error('Kunci dekripsi tidak cocok.');
+
+      const cipherBytes = base64ToBuf(entry.cipher);
+      const plainBytes = new Uint8Array(cipherBytes.length);
+
+      for (let i = 0; i < cipherBytes.length; i += 32) {
+        const blockIdx = Math.floor(i / 32);
+        const keystream = sha256Bytes(new TextEncoder().encode(`${keyHex}:${entry.iv}:${blockIdx}`));
+        for (let j = 0; j < 32 && (i + j) < cipherBytes.length; j++) {
+          plainBytes[i + j] = cipherBytes[i + j] ^ keystream[j];
+        }
+      }
+      return JSON.parse(new TextDecoder().decode(plainBytes));
+    }
+
+    function startCountdown(targetTimestamp) {
+      const cdPanel = document.getElementById('countdownPanel');
+      const formEl = document.getElementById('cekForm');
+
+      function updateTimer() {
+        const now = Date.now() + serverTimeOffset;
+        const diff = targetTimestamp - now;
+
+        if (diff <= 0) {
+          cdPanel.classList.add('hidden');
+          formEl.classList.remove('hidden');
+          return true;
+        }
+
+        cdPanel.classList.remove('hidden');
+        formEl.classList.add('hidden');
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / 1000 / 60) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cdHari').textContent = String(days).padStart(2, '0');
+        document.getElementById('cdJam').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cdMenit').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('cdDetik').textContent = String(seconds).padStart(2, '0');
+        return false;
+      }
+
+      if (!updateTimer()) {
+        const timerId = setInterval(() => {
+          if (updateTimer()) clearInterval(timerId);
+        }, 1000);
+      }
+    }
+
+    async function initApp() {
+      const subEl = document.getElementById('headerSub');
+      try {
+        const res = await fetch('./data.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`File data.json belum diunggah (HTTP ${res.status}).`);
+
+        const serverDateHeader = res.headers.get('Date');
+        if (serverDateHeader) {
+          const serverNow = new Date(serverDateHeader).getTime();
+          if (!isNaN(serverNow)) serverTimeOffset = serverNow - Date.now();
+        }
+
+        appData = await res.json();
+        const settings = appData.settings || {};
+
+        document.title = `Pengumuman Kelulusan - ${settings.sekolah || ''}`;
+        subEl.textContent = `${settings.sekolah || ''} — Tahun Ajaran ${settings.tahun_ajaran || ''}`;
+        document.getElementById('pesanTutupText').textContent = settings.pesan_tutup || '';
+
+        const targetTime = settings.waktu_buka ? new Date(settings.waktu_buka).getTime() : 0;
+        if (targetTime && !isNaN(targetTime)) {
+          startCountdown(targetTime);
+        } else {
+          document.getElementById('cekForm').classList.remove('hidden');
+        }
+      } catch (err) {
+        subEl.innerHTML = `<span style="color:#b91c1c;">Gagal memuat data: ${err.message}</span>`;
+      }
+    }
+
+    document.getElementById('cekForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nisn = document.getElementById('nisn').value.trim();
+      const tgl = document.getElementById('tgl').value.trim();
+      const box = document.getElementById('hasilBox');
+      const btn = document.getElementById('btnSubmit');
+
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+      box.style.display = 'none';
+
+      try {
+        const secretKey = `${nisn}:${tgl}`;
+        const lookupHash = sha256Hex(secretKey);
+        const encryptedEntry = appData && appData.records ? appData.records[lookupHash] : null;
+
+        if (!encryptedEntry) {
+          box.className = 'result error';
+          box.innerHTML = 'Data tidak ditemukan. Periksa kembali NISN dan Tanggal Lahir Anda.';
+          box.style.display = 'block';
+          return;
+        }
+
+        const siswa = decryptRecord(secretKey, encryptedEntry);
+        const isLulus = siswa.status === 'LULUS';
+        const pdfPath = `skl/${encodeURIComponent(siswa.file_pdf)}`;
+
+        box.className = `result ${isLulus ? 'lulus' : 'tidak-lulus'}`;
+        box.innerHTML = `
+          <table>
+            <tr><td>Nama</td><td>: <strong>${siswa.nama}</strong></td></tr>
+            <tr><td>NISN</td><td>: ${nisn}</td></tr>
+            <tr><td>Kelas</td><td>: ${siswa.kelas}</td></tr>
+            <tr><td>Status</td><td>: <strong>${siswa.status}</strong></td></tr>
+          </table>
+          ${isLulus && siswa.file_pdf ? `<a href="${pdfPath}" class="btn-download" download>Unduh SKL (PDF)</a>` : ''}
+        `;
+        box.style.display = 'block';
+      } catch (err) {
+        box.className = 'result error';
+        box.innerHTML = 'Terjadi kesalahan saat memverifikasi data.';
+        box.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Cek Hasil Kelulusan';
+      }
+    });
+
+    initApp();
+  </script>
+</body>
+</html>
